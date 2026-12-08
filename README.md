@@ -53,8 +53,8 @@ Tasks are stored in `tasks.txt` in the format `id;title;done`, for example
 
 ## Team
 
+- Anindo Paul (252-15-935) — Team Captain
 - Md Ashfaq Shahamat Rahi (252-15-903)
-- Anindo Paul (252-15-935)
 - Kotha Bhowal (252-15-305)
 - Mim Mahazabin (252-15-900)
 
