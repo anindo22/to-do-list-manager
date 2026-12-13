@@ -1,0 +1,40 @@
+# Render Blueprint: one click creates BOTH the website and
+# the PostgreSQL database, and connects them automatically.
+# The web app code lives in the web/ folder.
+services:
+  - type: web
+    name: todo-list-manager
+    runtime: docker
+    plan: free
+    dockerfilePath: ./web/Dockerfile
+    dockerContext: ./web
+    healthCheckPath: /login
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: todo-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: todo-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: todo-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: todo-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: todo-db
+          property: password
+
+databases:
+  - name: todo-db
+    plan: free
+    databaseName: tododb
+    user: todouser

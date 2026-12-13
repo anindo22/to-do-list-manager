@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Tasks - To-Do List Manager</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #eef3f0; }
+        .page { max-width: 720px; margin: 0 auto; padding: 24px 16px 50px; }
+        .top { display: flex; justify-content: space-between; align-items: center; }
+        h1 { margin: 0; font-size: 26px; color: #146c43; }
+        .user { color: #555; font-size: 14px; }
+        .user a { color: #b00020; font-weight: bold; text-decoration: none; margin-left: 10px; }
+        .card { background: white; border-radius: 14px; padding: 18px;
+                margin-top: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+        .add-form { display: flex; gap: 8px; flex-wrap: wrap; }
+        .add-form input[type=text] { flex: 1; min-width: 180px; }
+        input, select { padding: 11px; border: 1px solid #ccc;
+                        border-radius: 9px; font-size: 15px; }
+        button { padding: 11px 18px; border: none; border-radius: 9px;
+                 background: #146c43; color: white; font-size: 15px;
+                 font-weight: bold; cursor: pointer; }
+        button:hover { background: #0f5735; }
+        .search-form { display: flex; gap: 8px; margin-top: 14px; }
+        .search-form input { flex: 1; }
+        .search-form button { background: #555; }
+        .task { display: flex; align-items: center; gap: 12px;
+                padding: 13px 4px; border-bottom: 1px solid #eee; }
+        .task:last-child { border-bottom: none; }
+        .task .title { flex: 1; font-size: 16px; }
+        .task.done .title { text-decoration: line-through; color: #999; }
+        .meta { color: #777; font-size: 13px; margin-top: 2px; }
+        .badge { font-size: 12px; font-weight: bold; padding: 3px 9px;
+                 border-radius: 20px; background: #e3f4ea; color: #146c43; }
+        .badge.High { background: #fde8e8; color: #b00020; }
+        .badge.Medium { background: #fff3d6; color: #8a6100; }
+        .check-btn { background: white; color: #146c43;
+                     border: 2px solid #146c43; border-radius: 50%;
+                     width: 34px; height: 34px; padding: 0; font-size: 16px; }
+        .task.done .check-btn { background: #146c43; color: white; }
+        .delete-btn { background: white; color: #b00020;
+                      border: 1px solid #f0c4c4; padding: 7px 12px; font-size: 13px; }
+        .delete-btn:hover { background: #fde8e8; }
+        .empty { text-align: center; color: #888; padding: 26px 0; font-size: 15px; }
+        form.inline { display: inline; }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="top">
+        <h1>My Tasks</h1>
+        <div class="user">
+            Hello, <b th:text="${userName}">User</b>
+            <a href="/logout">Log out</a>
+        </div>
+    </div>
+
+    <!-- Add a new task -->
+    <div class="card">
+        <form class="add-form" method="post" action="/tasks/add">
+            <input type="text" name="title" placeholder="Write a new task..." required>
+            <select name="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+            <input type="date" name="dueDate">
+            <button type="submit">Add Task</button>
+        </form>
+
+        <!-- Search tasks -->
+        <form class="search-form" method="get" action="/tasks">
+            <input type="text" name="search" placeholder="Search tasks..."
+                   th:value="${search}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- Task list -->
+    <div class="card">
+        <p class="empty" th:if="${#lists.isEmpty(tasks)}">
+            No tasks here. Add your first task above.
+        </p>
+
+        <div class="task" th:each="task : ${tasks}"
+             th:classappend="${task.done} ? 'done'">
+            <form class="inline" method="post"
+                  th:action="@{/tasks/{id}/done(id=${task.id})}">
+                <input type="hidden" name="done" th:value="${!task.done}">
+                <button class="check-btn" type="submit"
+                        th:text="${task.done} ? '✓' : ''"
+                        title="Mark done / not done"></button>
+            </form>
+
+            <div class="title">
+                <span th:text="${task.title}">Task title</span>
+                <div class="meta" th:if="${task.dueDate != null}">
+                    Due: <span th:text="${task.dueDate}">2026-12-20</span>
+                </div>
+            </div>
+
+            <span class="badge" th:classappend="${task.priority}"
+                  th:text="${task.priority}">Medium</span>
+
+            <form class="inline" method="post"
+                  th:action="@{/tasks/{id}/delete(id=${task.id})}">
+                <button class="delete-btn" type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
