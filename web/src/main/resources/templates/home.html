@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>To-Do List Manager - Plan your day, finish your tasks</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #eef3f0; color: #222; }
+        .topbar { display: flex; justify-content: space-between; align-items: center;
+                  padding: 16px 28px; background: white;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.05); flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 20px; font-weight: bold; color: #146c43; }
+        .nav a { text-decoration: none; font-weight: bold; font-size: 15px;
+                 padding: 10px 18px; border-radius: 9px; margin-left: 8px; }
+        .nav .login { color: #146c43; border: 2px solid #146c43; }
+        .nav .signup { background: #146c43; color: white; }
+        .nav .logout { color: #b00020; }
+        .hero { text-align: center; padding: 64px 20px 40px; }
+        .hero h1 { font-size: 42px; margin: 0 0 14px; color: #0f5735; }
+        .hero p { font-size: 18px; color: #555; max-width: 620px;
+                  margin: 0 auto 28px; line-height: 1.6; }
+        .hero a { display: inline-block; text-decoration: none; font-weight: bold;
+                  font-size: 17px; padding: 14px 30px; border-radius: 11px; margin: 4px; }
+        .hero .main { background: #146c43; color: white; }
+        .hero .second { background: white; color: #146c43; border: 2px solid #146c43; }
+        .section { max-width: 980px; margin: 0 auto; padding: 24px 20px; }
+        .section h2 { text-align: center; color: #0f5735; font-size: 28px; margin-bottom: 8px; }
+        .section .sub { text-align: center; color: #666; margin-bottom: 26px; }
+        .cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+        .card { background: white; border-radius: 14px; padding: 24px;
+                width: 260px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+        .card .icon { font-size: 30px; }
+        .card h3 { margin: 12px 0 8px; color: #146c43; font-size: 18px; }
+        .card p { margin: 0; color: #555; line-height: 1.55; font-size: 15px; }
+        .steps { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+        .step { background: #146c43; color: white; border-radius: 14px;
+                padding: 24px; width: 260px; text-align: center; }
+        .step .num { font-size: 34px; font-weight: bold; }
+        .step h3 { margin: 10px 0 8px; font-size: 18px; }
+        .step p { margin: 0; line-height: 1.55; font-size: 15px; color: #d9efe2; }
+        .footer { text-align: center; color: #777; font-size: 14px;
+                  padding: 36px 20px 44px; line-height: 1.7; }
+    </style>
+</head>
+<body>
+
+<!-- Top bar: logo on the left, login / sign up on the right -->
+<div class="topbar">
+    <div class="logo">✓ To-Do List Manager</div>
+    <div class="nav" th:if="${userName == null}">
+        <a class="login" href="/login">Log In</a>
+        <a class="signup" href="/register">Sign Up</a>
+    </div>
+    <div class="nav" th:if="${userName != null}">
+        <a class="signup" href="/tasks">My Tasks</a>
+        <a class="logout" href="/logout">Log Out</a>
+    </div>
+</div>
+
+<!-- Main welcome part -->
+<div class="hero">
+    <h1>Plan your day.<br>Finish your tasks.</h1>
+    <p>A simple and friendly way to keep all your daily work in one place.
+       Add tasks, set priority and due date, and mark them done when finished.
+       Your tasks are saved safely in your own account.</p>
+    <div th:if="${userName == null}">
+        <a class="main" href="/register">Create Free Account</a>
+        <a class="second" href="/login">I Already Have an Account</a>
+    </div>
+    <div th:if="${userName != null}">
+        <a class="main" href="/tasks">Go to My Tasks</a>
+    </div>
+</div>
+
+<!-- What you can do here -->
+<div class="section">
+    <h2>What can you do here?</h2>
+    <p class="sub">Everything you need to manage your daily work</p>
+    <div class="cards">
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>Add Tasks</h3>
+            <p>Write down any work in seconds, so you never forget
+               an assignment, class or personal job.</p>
+        </div>
+        <div class="card">
+            <div class="icon">⭐</div>
+            <h3>Set Priority</h3>
+            <p>Mark every task Low, Medium or High, so the most
+               important work always gets your attention first.</p>
+        </div>
+        <div class="card">
+            <div class="icon">📅</div>
+            <h3>Due Date</h3>
+            <p>Give a task a due date and always know what must
+               be finished today, tomorrow or this week.</p>
+        </div>
+        <div class="card">
+            <div class="icon">✅</div>
+            <h3>Mark as Done</h3>
+            <p>Finished a task? One click marks it done.
+               Unfinished tasks always stay at the top of your list.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔍</div>
+            <h3>Search Tasks</h3>
+            <p>Many tasks in your list? Search by name and find
+               the one you need right away.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔒</div>
+            <h3>Your Own Account</h3>
+            <p>Every user has a private account. Only you can see
+               and change your own tasks — nobody else.</p>
+        </div>
+    </div>
+</div>
+
+<!-- How it works -->
+<div class="section">
+    <h2>How it works</h2>
+    <p class="sub">Start in less than a minute</p>
+    <div class="steps">
+        <div class="step">
+            <div class="num">1</div>
+            <h3>Create Account</h3>
+            <p>Sign up with your name, a username and a password.</p>
+        </div>
+        <div class="step">
+            <div class="num">2</div>
+            <h3>Add Your Tasks</h3>
+            <p>Write your work, choose priority and due date.</p>
+        </div>
+        <div class="step">
+            <div class="num">3</div>
+            <h3>Finish and Relax</h3>
+            <p>Mark tasks done one by one and enjoy a clear mind.</p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    To-Do List Manager — Object Oriented Programming course project<br>
+    CSE, Daffodil International University · Built with Java, Spring Boot and SQL
+</div>
+
+</body>
+</html>

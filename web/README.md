@@ -49,6 +49,7 @@ src/main/java/com/nova/todo/
 
 src/main/resources/
   templates/
+    home.html                   home page with features (CSS inside)
     login.html                  login page (CSS inside)
     register.html               create account page (CSS inside)
     tasks.html                  task list page (CSS inside)

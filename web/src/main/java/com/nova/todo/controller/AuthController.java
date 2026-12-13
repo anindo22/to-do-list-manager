@@ -23,10 +23,12 @@ public class AuthController {
         this.userService = userService;
     }
 
-    // Home page goes to the task list (or to login if not logged in).
+    // Home page: shows what the app can do, with Log In and
+    // Sign Up options. No login is needed to see this page.
     @GetMapping("/")
-    public String home() {
-        return "redirect:/tasks";
+    public String home(HttpSession session, Model model) {
+        model.addAttribute("userName", session.getAttribute("userName"));
+        return "home";
     }
 
     @GetMapping("/login")
